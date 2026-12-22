@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasir Panjang ~ Melaka Holiday Visual Guide (Wed, 30 Dec 2026 · 100% Halal)</title>
+  <meta name="description" content="46 verified Wednesday-open, 100% halal kid-friendly activities, attractions, and makan stops between Pasir Panjang (PD) and Melaka with photo previews, MyKad prices, and Google Maps links.">
+  <meta property="og:title" content="Pasir Panjang ~ Melaka School Holiday Guide (46 Halal Spots)">
+  <meta property="og:description" content="Wednesday, 30 Dec 2026 day-trip catalogue for Darjah 3 — tap your favourite spots with photo previews &amp; send your shortlist back on WhatsApp!">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://asyraf74sa-ui.github.io/melaka-holiday-guide/photos/dutch_square_beca.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-hero">
+    <div class="container">
+      <p class="hero-eyebrow">School Holiday Day-Trip Catalogue · 100% Halal</p>
+      <h1 class="hero-title">Pasir Panjang ~ Melaka Visual Guide</h1>
+      <p class="hero-lead">
+        All 46 verified Wednesday-open spots with real photo previews, MyKad prices, and practical tips for a Darjah 3 (~8–9yo) day trip. Tap <strong>+ Pick This</strong> on any place you like, then tap <strong>Share on WhatsApp</strong> at the bottom to send your picks!
+      </p>
+
+      <div class="trip-facts" aria-label="Trip summary">
+        <div class="fact-box">
+          <span class="fact-label">Trip Date</span>
+          <span class="fact-value">Wed, 30 Dec 2026</span>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label">Arrival Window</span>
+          <span class="fact-value">10:00 – 11:00 AM</span>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label">Age Focus</span>
+          <span class="fact-value">Darjah 3 (~8–9 yrs)</span>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label">Food &amp; Venues</span>
+          <span class="fact-value">100% Halal · Open Wed</span>
+        </div>
+      </div>
+
+      <section class="route-section" aria-label="Filter by drive time from Pasir Panjang">
+        <div class="route-header">
+          <h2 class="route-title">Route &amp; Drive Time from Pasir Panjang</h2>
+          <p class="route-hint">Tap any zone below to filter spots in that area</p>
+        </div>
+        <div class="zone-strip" id="zone-strip"></div>
+        <div class="how-to-pick">
+          <strong>Easy day-trip rule:</strong> Pick <strong>1 Big Anchor</strong> (Safari, Zoo, or Waterpark) + <strong>1 light stop</strong> + <strong>2 makan stops</strong>, <em>or</em> <strong>3–4 medium stops</strong> in 1–2 neighbouring zones so Mom isn't stuck driving all day.
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <nav class="controls-bar" aria-label="Filter attractions">
+    <div class="container">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search ostrich, waterpark, cendol, Ayer Keroh..."
+            aria-label="Search spots"
+          >
+          <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="quick-toggles">
+          <button type="button" id="chip-indoor" class="toggle-chip">Indoor / Rain-Safe</button>
+          <button type="button" id="chip-free" class="toggle-chip">Free Entry</button>
+          <button type="button" id="chip-short" class="toggle-chip">Near PD (≤35 min)</button>
+          <button type="button" id="chip-picked" class="toggle-chip picks-chip">Picked (0)</button>
+        </div>
+      </div>
+      <div class="category-tabs" id="category-tabs"></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="results-meta">
+      <span id="results-count">Showing 46 of 46 Wednesday-open halal spots</span>
+      <button type="button" id="reset-filters" class="reset-link" style="display:none;">Reset filters</button>
+    </div>
+
+    <div id="catalog-root"></div>
+
+    <section class="extra-box" id="wednesday-skip-list" aria-label="Closed spots skip list">
+      <h3>Wednesday (30 Dec 2026) Skip List — Don't Waste a Drive</h3>
+      <p>Every attraction and eatery listed above is verified open on Wednesdays. The spots below were intentionally left out:</p>
+      <div class="skip-grid">
+        <div class="skip-col">
+          <h4>Closed on Wednesdays</h4>
+          <ul>
+            <li><strong>Encore Melaka</strong> (no Wednesday show)</li>
+            <li><strong>Melaka Duck Tours</strong> (closed Wed)</li>
+            <li><strong>Magic Art 3D Museum</strong> at Bayou Square (closed Wed)</li>
+            <li><strong>Wet World Pedas</strong> Waterpark &amp; Hot Springs (closed Wed)</li>
+            <li><strong>Makan Avenue</strong> incl. Cendol Kg Hulu riverside branch (use Jalan Tun Ali <strong>#42</strong>!)</li>
+            <li><strong>Kuih Keria Hjh. Rahmah (original stall)</strong> &amp; <strong>Keria Hj. Daud</strong> (use Warisan Hj. Jalil <strong>#41</strong>!)</li>
+            <li><strong>Jonker Street Night Market</strong> (Fri–Sun nights only; daytime shops still open)</li>
+          </ul>
+        </div>
+        <div class="skip-col">
+          <h4>Permanently Closed Traps</h4>
+          <ul>
+            <li>Upside Down Port Dickson</li>
+            <li>Melaka Bird Park</li>
+            <li>Illusion 3D Art Museum (Dataran Pahlawan)</li>
+            <li>Melaka Tropical Fruit Farm (Sungai Udang)</li>
+            <li>Hajjah Mona Asam Pedas</li>
+            <li>MIMC Go-Kart</li>
+            <li>Restoran Cerana Ikan Bakar Alai</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      Prepared for Wednesday, 30 December 2026 · Bring MyKad &amp; MyKid for Malaysian ticket rates · Prices &amp; hours checked Dec 2026.
+    </footer>
+  </main>
+
+  <aside class="shortlist-bar" id="shortlist-bar" aria-live="polite">
+    <div class="shortlist-bar-inner">
+      <div class="shortlist-summary">
+        <span class="shortlist-count" id="shortlist-count">0 spots picked</span>
+        <span class="shortlist-zones" id="shortlist-zones"></span>
+      </div>
+      <button type="button" class="btn-review" id="open-shortlist-btn">Review &amp; Send on WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="shortlist-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title">Your Family Shortlist</h2>
+        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close shortlist">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <a id="wa-share-link" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+          Send Picks on WhatsApp ↗
+        </a>
+        <div class="modal-footer-row">
+          <button type="button" class="btn-secondary" id="copy-list-btn">Copy Picks &amp; Link</button>
+          <button type="button" class="btn-danger-ghost" id="clear-picks-btn">Clear All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
