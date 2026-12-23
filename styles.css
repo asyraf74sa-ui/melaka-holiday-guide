@@ -316,6 +316,18 @@ input {
   color: #ffffff;
 }
 
+.toggle-chip.ride-chip {
+  border-color: var(--teal);
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+}
+
+.toggle-chip.ride-chip.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
 .toggle-chip.picks-chip.active {
   background: var(--terracotta);
   border-color: var(--terracotta);
@@ -496,6 +508,11 @@ input {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
+.card-badge.ride {
+  background: var(--terracotta);
+  color: #ffffff;
+}
+
 .card-badge.indoor {
   color: var(--teal-dark);
 }
@@ -529,6 +546,26 @@ input {
   letter-spacing: -0.015em;
   margin: 0 0 10px;
   color: var(--ink);
+}
+
+.card-mobility {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  border: 1px solid rgba(14, 90, 88, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  margin: 0 0 10px;
+}
+
+.card-mobility.is-ride {
+  background: #e2f1ee;
+  border-color: rgba(14, 90, 88, 0.42);
+}
+
+.card-mobility strong {
+  color: var(--teal-dark);
 }
 
 .card-meta-grid {
@@ -692,10 +729,18 @@ input {
   padding: 14px 16px;
 }
 
+.skip-col.skip-col-knee {
+  background: var(--amber-soft);
+}
+
 .skip-col h4 {
   margin: 0 0 8px;
   font-size: 0.9rem;
   color: var(--terracotta);
+}
+
+.skip-col.skip-col-knee h4 {
+  color: var(--amber);
 }
 
 .skip-col ul {

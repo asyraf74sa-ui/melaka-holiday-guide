@@ -1,10 +1,11 @@
 (() => {
-  const STORAGE_KEY = "melaka_holiday_picks_v1";
+  const STORAGE_KEY = "melaka_holiday_picks_v2_knee";
 
   const state = {
     category: "all",
     zone: "all",
     search: "",
+    rideOnly: false,
     indoorOnly: false,
     freeOnly: false,
     shortDriveOnly: false,
@@ -17,6 +18,7 @@
   const categoryTabsEl = document.getElementById("category-tabs");
   const searchInputEl = document.getElementById("search-input");
   const searchClearEl = document.getElementById("search-clear");
+  const chipRideEl = document.getElementById("chip-ride");
   const chipIndoorEl = document.getElementById("chip-indoor");
   const chipFreeEl = document.getElementById("chip-free");
   const chipShortEl = document.getElementById("chip-short");
@@ -37,7 +39,7 @@
   const toastEl = document.getElementById("toast");
 
   function loadInitialPicks() {
-    // 1. Check URL hash (#picks=3,26,31,40,43) first so shared links restore Mom's/user's picks
+    // 1. Check URL hash (#picks=1,5,8,25) first so shared links restore Mom's/user's picks
     const hashMatch = window.location.hash.match(/picks=([0-9,]+)/);
     if (hashMatch && hashMatch[1]) {
       hashMatch[1].split(",").forEach((raw) => {
@@ -110,12 +112,13 @@
     return SPOTS.filter((spot) => {
       if (state.category !== "all" && spot.category !== state.category) return false;
       if (state.zone !== "all" && spot.zoneKey !== state.zone) return false;
+      if (state.rideOnly && !spot.hasOnSiteRide) return false;
       if (state.indoorOnly && !spot.isIndoor) return false;
       if (state.freeOnly && !spot.isFree) return false;
       if (state.shortDriveOnly && spot.driveMin > 35) return false;
       if (state.pickedOnly && !state.picks.has(spot.id)) return false;
       if (q) {
-        const hay = `${spot.id} #${spot.id} ${spot.name} ${spot.zone} ${spot.whatToDo} ${spot.momTips} ${spot.price} ${spot.setting}`.toLowerCase();
+        const hay = `${spot.id} #${spot.id} ${spot.name} ${spot.zone} ${spot.transportBadge} ${spot.mobilityNote} ${spot.whatToDo} ${spot.momTips} ${spot.price} ${spot.setting}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -123,6 +126,7 @@
   }
 
   function cardBadgeClass(spot) {
+    if (spot.hasOnSiteRide) return "card-badge ride";
     if (spot.category === "halal-food") return "card-badge halal";
     if (spot.isIndoor) return "card-badge indoor";
     return "card-badge";
@@ -134,16 +138,24 @@
       ? `<p class="card-alert"><strong>Heads-up:</strong> ${spot.alert}</p>`
       : "";
 
+    const mobilityLabel = spot.hasOnSiteRide
+      ? "On-site transport for Mom:"
+      : "How Mom gets around:";
+
     return `
       <article class="spot-card${isPicked ? " picked" : ""}" data-id="${spot.id}" id="spot-card-${spot.id}">
         <div class="card-media">
           <img src="photos/${spot.slug}.jpg" alt="${spot.name}" loading="lazy" width="720" height="420">
           <span class="card-num">#${spot.id}</span>
-          <span class="${cardBadgeClass(spot)}">${spot.setting}</span>
+          <span class="${cardBadgeClass(spot)}">${spot.transportBadge}</span>
         </div>
         <div class="card-body">
           <div class="card-zone">${spot.zone} · ${spot.driveLabel} from Pasir Panjang</div>
           <h3 class="card-title">${spot.name}</h3>
+
+          <div class="card-mobility${spot.hasOnSiteRide ? " is-ride" : ""}">
+            <strong>${mobilityLabel}</strong> ${spot.mobilityNote}
+          </div>
 
           <div class="card-meta-grid">
             <div class="meta-item">
@@ -160,8 +172,8 @@
             </div>
           </div>
 
-          <p class="card-desc"><strong>What she'll do:</strong> ${spot.whatToDo}</p>
-          <p class="card-tip"><strong>Mom &amp; practical tip:</strong> ${spot.momTips}</p>
+          <p class="card-desc"><strong>What adik will do:</strong> ${spot.whatToDo}</p>
+          <p class="card-tip"><strong>Practical tip:</strong> ${spot.momTips}</p>
           ${alertHtml}
 
           <div class="card-actions">
@@ -183,12 +195,13 @@
       state.category !== "all" ||
       state.zone !== "all" ||
       state.search.trim() !== "" ||
+      state.rideOnly ||
       state.indoorOnly ||
       state.freeOnly ||
       state.shortDriveOnly ||
       state.pickedOnly;
 
-    resultsCountEl.textContent = `Showing ${filtered.length} of ${SPOTS.length} Wednesday-open halal spots`;
+    resultsCountEl.textContent = `Showing ${filtered.length} of ${SPOTS.length} knee-friendly, Wednesday-open halal spots`;
     resetFiltersBtn.style.display = hasFilter ? "inline-block" : "none";
 
     if (filtered.length === 0) {
@@ -196,7 +209,7 @@
         <div class="empty-state">
           <h3>No matching spots found</h3>
           <p>Try clearing a filter or switching back to All Zones.</p>
-          <button type="button" class="btn-secondary" id="empty-reset-btn">Show All 46 Spots</button>
+          <button type="button" class="btn-secondary" id="empty-reset-btn">Show All ${SPOTS.length} Spots</button>
         </div>
       `;
       const btn = document.getElementById("empty-reset-btn");
@@ -204,19 +217,11 @@
       return;
     }
 
-    // Group by category in canonical order
-    const order = ["animals", "water", "outdoor", "indoor", "museums", "diy", "halal-food"];
+    const order = ["rides", "seated-lift", "short-flat", "halal-food"];
     const groupedHtml = order
       .map((catKey) => {
         const items = filtered.filter((s) => s.category === catKey);
         if (items.length === 0) return "";
-        const extraDiyNote =
-          catKey === "diy"
-            ? `<div class="extra-box">
-                <h3>Need Advance-Booking Artsy Options?</h3>
-                <p>If your sister loves crafts and you want to pre-book a 1.5–2 hr studio session for Wednesday, look up <strong>Zen Ceramic / The Clay House</strong> (wheel-throwing &amp; hand-building pottery, ages 5+, ~RM80–140) or <strong>Let's Tuft Melaka</strong> (mini rug tufting, ages 8+ with an adult).</p>
-              </div>`
-            : "";
         return `
           <section class="category-group" id="section-${catKey}">
             <div class="category-heading">
@@ -226,7 +231,6 @@
             <div class="cards-grid">
               ${items.map(renderCard).join("")}
             </div>
-            ${extraDiyNote}
           </section>
         `;
       })
@@ -236,6 +240,7 @@
   }
 
   function updateToggleChips() {
+    chipRideEl.classList.toggle("active", state.rideOnly);
     chipIndoorEl.classList.toggle("active", state.indoorOnly);
     chipFreeEl.classList.toggle("active", state.freeOnly);
     chipShortEl.classList.toggle("active", state.shortDriveOnly);
@@ -254,11 +259,11 @@
   function buildShareText(picked) {
     const shareUrl = window.location.href;
     const lines = [
-      "Melaka School Holiday Day Trip Picks (Wed, 30 Dec 2026):",
+      "Melaka Knee-Friendly Holiday Picks (Wed, 30 Dec 2026):",
       ""
     ];
     picked.forEach((s) => {
-      lines.push(`• #${s.id} ${s.name} (${s.zone}, ${s.driveLabel})`);
+      lines.push(`• #${s.id} ${s.name} [${s.transportBadge}] (${s.zone}, ${s.driveLabel})`);
     });
     lines.push("");
     lines.push(`View picked visual guide: ${shareUrl}`);
@@ -295,15 +300,15 @@
     const anchorCount = picked.filter((s) => s.isAnchor).length;
     const uniqueZones = new Set(picked.map((s) => s.zoneKey)).size;
 
-    let pacingMsg = "Nice balanced day-trip pace for a 10:30 AM – 8:00 PM outing!";
+    let pacingMsg = "Nice gentle knee-friendly pace for a 10:30 AM – 8:00 PM day trip!";
     let isWarn = false;
-    if (anchorCount >= 2 || activityCount >= 6) {
+    if (anchorCount >= 2 || activityCount >= 5) {
       pacingMsg =
-        "Heads-up: That's quite packed for a single day trip (especially with multiple big parks). Consider keeping 1 big anchor or 3–4 medium stops + makan so Mom & adik don't get burnt out!";
+        "Heads-up: That's quite packed for a relaxed knee-friendly day trip. Consider keeping 1 big ride anchor + 1–2 seated/flat stops + makan so Mom stays fresh!";
       isWarn = true;
     } else if (uniqueZones >= 4) {
       pacingMsg =
-        "Note: Your picks span " + uniqueZones + " different zones — we can trim to 1–2 neighbouring zones so Mom spends less time driving.";
+        "Note: Your picks span " + uniqueZones + " different zones — we can group into 1–2 neighbouring zones so Mom spends less time sitting in the car.";
       isWarn = true;
     }
 
@@ -316,7 +321,7 @@
           <li class="picked-row">
             <div class="picked-info">
               <strong>#${s.id} ${s.name}</strong>
-              <span>${s.zone} (${s.driveLabel}) · ${s.duration} · ${s.price}</span>
+              <span>${s.transportBadge} · ${s.zone} (${s.driveLabel}) · ${s.duration}</span>
             </div>
             <button type="button" class="btn-remove" data-remove-id="${s.id}">Remove</button>
           </li>
@@ -375,6 +380,7 @@
     state.category = "all";
     state.zone = "all";
     state.search = "";
+    state.rideOnly = false;
     state.indoorOnly = false;
     state.freeOnly = false;
     state.shortDriveOnly = false;
@@ -415,6 +421,12 @@
     updateToggleChips();
     renderCatalog();
     searchInputEl.focus();
+  });
+
+  chipRideEl.addEventListener("click", () => {
+    state.rideOnly = !state.rideOnly;
+    updateToggleChips();
+    renderCatalog();
   });
 
   chipIndoorEl.addEventListener("click", () => {
