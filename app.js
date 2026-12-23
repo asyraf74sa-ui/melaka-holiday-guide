@@ -1,5 +1,7 @@
 (() => {
   const STORAGE_KEY = "melaka_holiday_picks_v2_knee";
+  const ASSET_VERSION = "20261223c";
+  const RAW_PHOTO_BASE = "https://raw.githubusercontent.com/asyraf74sa-ui/melaka-holiday-guide/main/photos";
 
   const state = {
     category: "all",
@@ -37,6 +39,18 @@
   const copyListBtn = document.getElementById("copy-list-btn");
   const clearPicksBtn = document.getElementById("clear-picks-btn");
   const toastEl = document.getElementById("toast");
+
+  function photoUrl(slug) {
+    return `./photos/${slug}.jpg?v=${ASSET_VERSION}`;
+  }
+
+  function preloadAllPhotos() {
+    SPOTS.forEach((spot) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = photoUrl(spot.slug);
+    });
+  }
 
   function loadInitialPicks() {
     // 1. Check URL hash (#picks=1,5,8,25) first so shared links restore Mom's/user's picks
@@ -145,7 +159,7 @@
     return `
       <article class="spot-card${isPicked ? " picked" : ""}" data-id="${spot.id}" id="spot-card-${spot.id}">
         <div class="card-media">
-          <img src="photos/${spot.slug}.jpg" alt="${spot.name}" loading="lazy" width="720" height="420">
+          <img src="${photoUrl(spot.slug)}" alt="${spot.name}" data-slug="${spot.slug}" data-retry="0" loading="eager" decoding="async" width="720" height="420">
           <span class="card-num">#${spot.id}</span>
           <span class="${cardBadgeClass(spot)}">${spot.transportBadge}</span>
         </div>
@@ -505,8 +519,31 @@
     }
   });
 
+  catalogRootEl.addEventListener(
+    "error",
+    (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== "IMG") return;
+      const slug = img.dataset.slug;
+      if (!slug) return;
+      const retry = parseInt(img.dataset.retry || "0", 10);
+      if (retry === 0) {
+        img.dataset.retry = "1";
+        img.src = `./photos/${slug}.jpg?v=${ASSET_VERSION}&r=1`;
+      } else if (retry === 1) {
+        img.dataset.retry = "2";
+        img.src = `${RAW_PHOTO_BASE}/${slug}.jpg?v=${ASSET_VERSION}`;
+      } else if (retry === 2) {
+        img.dataset.retry = "3";
+        img.src = `${RAW_PHOTO_BASE}/${slug}.jpg?t=${Date.now()}`;
+      }
+    },
+    true
+  );
+
   // Init
   loadInitialPicks();
+  preloadAllPhotos();
   renderZoneStrip();
   renderCategoryTabs();
   updateToggleChips();
