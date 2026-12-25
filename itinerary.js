@@ -1,21 +1,9 @@
 (() => {
-  const ASSET_VERSION = "20261225a";
+  const ASSET_VERSION = "20261225b";
   const RAW_PHOTO_BASE = "https://raw.githubusercontent.com/asyraf74sa-ui/melaka-holiday-guide/main/photos";
   const PACK_STORAGE_KEY = "melaka_trip_pack_30dec2026_v1";
 
-  const STOPS = [
-    {
-      key: "start",
-      label: "Start",
-      pinText: "S",
-      isStart: true,
-      name: "Pasir Panjang, Port Dickson",
-      time: "Leave 9:30 AM · Home ~9:50 PM",
-      coords: [2.4284, 101.9284],
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Pasir+Panjang+Port+Dickson",
-      wazeUrl: "https://waze.com/ul?ll=2.4284,101.9284&navigate=yes",
-      desc: "Start & end of your smooth ~155 km Melaka day-trip loop."
-    },
+  const MELAKA_STOPS = [
     {
       key: "stop1",
       label: "1. Bayou Lagoon",
@@ -23,7 +11,7 @@
       name: "Bayou Lagoon Water Park (#16)",
       time: "10:30 AM – 1:15 PM · Bukit Katil",
       coords: [2.2422, 102.3056],
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bayou+Lagoon+Water+Park+Melaka",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Bayou+Lagoon+Water+Park+Melaka&travelmode=driving",
       wazeUrl: "https://waze.com/ul?ll=2.2422,102.3056&navigate=yes",
       desc: "Compact flat waterpark with shaded poolside seating ~10 steps from slides."
     },
@@ -34,7 +22,7 @@
       name: "The Shore Lunch + Oceanarium (#9)",
       time: "1:40 PM – 4:55 PM · Melaka Town",
       coords: [2.2027, 102.2499],
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Shore+Oceanarium+Melaka",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=The+Shore+Oceanarium+Melaka&travelmode=driving",
       wazeUrl: "https://waze.com/ul?ll=2.2027,102.2499&navigate=yes",
       desc: "Covered carpark (L4–L6) → Lift to L3 Surau (Zohor & Asar), GF Halal Lunch & L2 Oceanarium."
     },
@@ -45,7 +33,7 @@
       name: "Glowing Beca @ Dutch Square (#7)",
       time: "5:05 PM – 6:15 PM · Bandar Hilir",
       coords: [2.1941, 102.2492],
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Dutch+Square+Stadthuys+Melaka",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Dutch+Square+Stadthuys+Melaka&travelmode=driving",
       wazeUrl: "https://waze.com/ul?ll=2.1941,102.2492&navigate=yes",
       desc: "ZBK Car-Free Zone is OFF Wed 30 Dec! Drop Mom right beside Stadthuys for cartoon LED beca."
     },
@@ -56,54 +44,14 @@
       name: "Ikan Bakar Parameswara Umbai (#29)",
       time: "6:40 PM – 8:30 PM · Pengkalan Pernu",
       coords: [2.1571, 102.3363],
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka",
+      mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka&travelmode=driving",
       wazeUrl: "https://waze.com/ul?ll=2.1571,102.3363&navigate=yes",
       desc: "Flat seafront hall, close parking, sunset ~7:10 PM, Maghrib surau & charcoal-grilled seafood!"
     }
   ];
 
-  const LEGS = [
-    {
-      badge: "Leg 1 · 9:30 AM",
-      stats: "~58 km · 55–65 min",
-      route: "Pasir Panjang → Bayou Lagoon (Bukit Katil)",
-      note: "Via Masjid Tanah → Sungai Udang → Lebuh SPA (avoids town traffic).",
-      maps: "https://www.google.com/maps/dir/?api=1&origin=Pasir+Panjang+Port+Dickson&destination=Bayou+Lagoon+Water+Park+Melaka&travelmode=driving",
-      waze: "https://waze.com/ul?ll=2.2422,102.3056&navigate=yes"
-    },
-    {
-      badge: "Leg 2 · 1:15 PM",
-      stats: "~10 km · 20–25 min",
-      route: "Bayou Lagoon → The Shore Shopping Gallery",
-      note: "Park once on covered Levels 4–6 for Lunch, Zohor, Oceanarium & Asar.",
-      maps: "https://www.google.com/maps/dir/?api=1&origin=Bayou+Lagoon+Water+Park+Melaka&destination=The+Shore+Shopping+Gallery+Melaka&travelmode=driving",
-      waze: "https://waze.com/ul?ll=2.2027,102.2499&navigate=yes"
-    },
-    {
-      badge: "Leg 3 · 4:55 PM",
-      stats: "~1.5 km · 8–12 min",
-      route: "The Shore → Dutch Square / Stadthuys",
-      note: "Car-Free Zone OFF on Wed 30 Dec — drop Mom right by the beca stand!",
-      maps: "https://www.google.com/maps/dir/?api=1&origin=The+Shore+Shopping+Gallery+Melaka&destination=Dutch+Square+Stadthuys+Melaka&travelmode=driving",
-      waze: "https://waze.com/ul?ll=2.1941,102.2492&navigate=yes"
-    },
-    {
-      badge: "Leg 4 · 6:15 PM",
-      stats: "~12 km · 20–25 min",
-      route: "Dutch Square → Ikan Bakar Parameswara (Umbai)",
-      note: "Arrive 6:40 PM for sunset ~7:10 PM, close parking & zero dinner queue.",
-      maps: "https://www.google.com/maps/dir/?api=1&origin=Dutch+Square+Stadthuys+Melaka&destination=Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka&travelmode=driving",
-      waze: "https://waze.com/ul?ll=2.1571,102.3363&navigate=yes"
-    },
-    {
-      badge: "Leg 5 · 8:30 PM",
-      stats: "~72 km · 75–85 min",
-      route: "Medan Ikan Bakar Umbai → Pasir Panjang, PD",
-      note: "Smooth night highway via AMJ → Lebuh SPA → Masjid Tanah → Home ~9:50 PM.",
-      maps: "https://www.google.com/maps/dir/?api=1&origin=Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka&destination=Pasir+Panjang+Port+Dickson&travelmode=driving",
-      waze: "https://waze.com/ul?ll=2.4284,101.9284&navigate=yes"
-    }
-  ];
+  // Live user location state (populated when user clicks "Use My Current Location" or via ?lat=..&lng=..)
+  let userLocation = null; // { lat, lng, label }
 
   const PACK_GROUPS = [
     {
@@ -144,17 +92,55 @@
     }
   ];
 
-  // --- Toast ---
+  // --- Helpers ---
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  // --- Image fallback handler (same resilience as main catalogue) ---
+  function haversineKm(a, b) {
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(b[0] - a[0]);
+    const dLng = toRad(b[1] - a[1]);
+    const lat1 = toRad(a[0]);
+    const lat2 = toRad(b[0]);
+    const h =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+
+  function estimateRoad(fromCoords, toCoords) {
+    const straight = haversineKm(fromCoords, toCoords);
+    const roadKm = Math.max(2, Math.round(straight * 1.32));
+    // Average ~58 km/h for mixed trunk/highway Malaysia drive (or ~40 km/h if short city hop)
+    const speed = roadKm < 20 ? 38 : 60;
+    const mins = Math.max(8, Math.round((roadKm / speed) * 60));
+    return { roadKm, mins };
+  }
+
+  function formatDuration(mins) {
+    if (mins < 60) return `~${mins} min`;
+    const hrs = Math.floor(mins / 60);
+    const rem = mins % 60;
+    return rem === 0 ? `~${hrs} hr` : `~${hrs} hr ${rem} min`;
+  }
+
+  function formatClockFromMinutes(totalMins) {
+    const wrapped = ((totalMins % 1440) + 1440) % 1440;
+    const h24 = Math.floor(wrapped / 60);
+    const m = wrapped % 60;
+    const period = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${h12}:${String(m).padStart(2, "0")} ${period}`;
+  }
+
+  // --- Image fallback handler ---
   document.addEventListener(
     "error",
     (e) => {
@@ -174,10 +160,97 @@
     true
   );
 
-  // --- Render Driving Legs ---
+  // --- Dynamic Legs & Links ---
   const legsGridEl = document.getElementById("legs-grid");
-  legsGridEl.innerHTML = LEGS.map(
-    (leg) => `
+  const fullRouteGmapsEl = document.getElementById("full-route-gmaps");
+  const locationStatusEl = document.getElementById("location-status");
+  const btnLocateEl = document.getElementById("btn-locate");
+
+  function buildLegsData() {
+    let leg1Stats = "Auto via GPS";
+    let leg1Badge = "Leg 1 · Morning";
+    let leg1Route = "Your Current Location → Bayou Lagoon (Bukit Katil)";
+    let leg1Note = "Google Maps & Waze route directly from your device's live GPS location (aim to arrive 10:30 AM!).";
+    let leg1Maps = "https://www.google.com/maps/dir/?api=1&destination=Bayou+Lagoon+Water+Park+Melaka&travelmode=driving";
+
+    let leg5Stats = "Back to Your GPS";
+    let leg5Badge = "Leg 5 · 8:30 PM";
+    let leg5Route = "Medan Ikan Bakar Umbai → Back Home / Your Location";
+    let leg5Note = "Tap 'Use My Current Location' above to lock your exact return pin, or tap Home in Google Maps / Waze.";
+    let leg5Maps = "https://www.google.com/maps/dir/?api=1&origin=Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka&travelmode=driving";
+    let leg5Waze = "https://waze.com/ul";
+
+    if (userLocation) {
+      const ll = `${userLocation.lat.toFixed(5)},${userLocation.lng.toFixed(5)}`;
+      const est1 = estimateRoad([userLocation.lat, userLocation.lng], MELAKA_STOPS[0].coords);
+      const est5 = estimateRoad(MELAKA_STOPS[3].coords, [userLocation.lat, userLocation.lng]);
+      // Round suggested departure down to nearest 5 min before 10:30 AM (630 min)
+      const departMin = Math.floor((630 - est1.mins - 5) / 5) * 5;
+      const homeMin = Math.ceil((1230 + est5.mins) / 5) * 5; // 8:30 PM = 1230 min
+
+      leg1Stats = `~${est1.roadKm} km · ${formatDuration(est1.mins)}`;
+      leg1Badge = `Leg 1 · Leave ~${formatClockFromMinutes(departMin)}`;
+      leg1Route = `Your Current Location → Bayou Lagoon (Bukit Katil)`;
+      leg1Note = `Leave around ${formatClockFromMinutes(departMin)} from your GPS location to arrive smoothly at 10:30 AM.`;
+      leg1Maps = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(ll)}&destination=Bayou+Lagoon+Water+Park+Melaka&travelmode=driving`;
+
+      leg5Stats = `~${est5.roadKm} km · ${formatDuration(est5.mins)}`;
+      leg5Badge = `Leg 5 · 8:30 PM → ~${formatClockFromMinutes(homeMin)}`;
+      leg5Route = `Medan Ikan Bakar Umbai → Back to Your Location`;
+      leg5Note = `Estimated arrival back around ${formatClockFromMinutes(homeMin)} (Isyak enters 8:30 PM).`;
+      leg5Maps = `https://www.google.com/maps/dir/?api=1&origin=Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka&destination=${encodeURIComponent(ll)}&travelmode=driving`;
+      leg5Waze = `https://waze.com/ul?ll=${ll}&navigate=yes`;
+    }
+
+    return [
+      {
+        badge: leg1Badge,
+        stats: leg1Stats,
+        route: leg1Route,
+        note: leg1Note,
+        maps: leg1Maps,
+        waze: "https://waze.com/ul?ll=2.2422,102.3056&navigate=yes"
+      },
+      {
+        badge: "Leg 2 · 1:15 PM",
+        stats: "~10 km · 20–25 min",
+        route: "Bayou Lagoon → The Shore Shopping Gallery",
+        note: "Park once on covered Levels 4–6 for Lunch, Zohor, Oceanarium & Asar.",
+        maps: "https://www.google.com/maps/dir/?api=1&origin=Bayou+Lagoon+Water+Park+Melaka&destination=The+Shore+Shopping+Gallery+Melaka&travelmode=driving",
+        waze: "https://waze.com/ul?ll=2.2027,102.2499&navigate=yes"
+      },
+      {
+        badge: "Leg 3 · 4:55 PM",
+        stats: "~1.5 km · 8–12 min",
+        route: "The Shore → Dutch Square / Stadthuys",
+        note: "Car-Free Zone OFF on Wed 30 Dec — drop Mom right by the beca stand!",
+        maps: "https://www.google.com/maps/dir/?api=1&origin=The+Shore+Shopping+Gallery+Melaka&destination=Dutch+Square+Stadthuys+Melaka&travelmode=driving",
+        waze: "https://waze.com/ul?ll=2.1941,102.2492&navigate=yes"
+      },
+      {
+        badge: "Leg 4 · 6:15 PM",
+        stats: "~12 km · 20–25 min",
+        route: "Dutch Square → Ikan Bakar Parameswara (Umbai)",
+        note: "Arrive 6:40 PM for sunset ~7:10 PM, close parking & zero dinner queue.",
+        maps: "https://www.google.com/maps/dir/?api=1&origin=Dutch+Square+Stadthuys+Melaka&destination=Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka&travelmode=driving",
+        waze: "https://waze.com/ul?ll=2.1571,102.3363&navigate=yes"
+      },
+      {
+        badge: leg5Badge,
+        stats: leg5Stats,
+        route: leg5Route,
+        note: leg5Note,
+        maps: leg5Maps,
+        waze: leg5Waze
+      }
+    ];
+  }
+
+  function renderLegsAndLocationUI() {
+    const legs = buildLegsData();
+    legsGridEl.innerHTML = legs
+      .map(
+        (leg) => `
       <div class="leg-row">
         <div class="leg-top">
           <span class="leg-badge">${leg.badge}</span>
@@ -191,7 +264,51 @@
         </div>
       </div>
     `
-  ).join("");
+      )
+      .join("");
+
+    // Update timeline Leg 1 & Leg 5 + summary cards + SVG labels + Full Route button
+    document.getElementById("tl-leg1-chip").textContent = `${legs[0].badge} (${legs[0].stats})`;
+    document.getElementById("tl-leg1-route").textContent = legs[0].route;
+    document.getElementById("tl-leg1-note").textContent = legs[0].note;
+    document.getElementById("tl-leg1-gmaps").href = legs[0].maps;
+
+    document.getElementById("tl-leg5-chip").textContent = `${legs[4].badge} (${legs[4].stats})`;
+    document.getElementById("tl-leg5-route").textContent = legs[4].route;
+    document.getElementById("tl-leg5-note").textContent = legs[4].note;
+    document.getElementById("tl-leg5-gmaps").href = legs[4].maps;
+    document.getElementById("tl-leg5-waze").href = legs[4].waze;
+
+    if (userLocation) {
+      const ll = `${userLocation.lat.toFixed(5)},${userLocation.lng.toFixed(5)}`;
+      const est1 = estimateRoad([userLocation.lat, userLocation.lng], MELAKA_STOPS[0].coords);
+      const est5 = estimateRoad(MELAKA_STOPS[3].coords, [userLocation.lat, userLocation.lng]);
+      const totalKm = est1.roadKm + 24 + est5.roadKm;
+      const totalMins = est1.mins + 55 + est5.mins;
+      const departMin = Math.floor((630 - est1.mins - 5) / 5) * 5;
+      const homeMin = Math.ceil((1230 + est5.mins) / 5) * 5;
+
+      fullRouteGmapsEl.href = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(ll)}&destination=${encodeURIComponent(ll)}&waypoints=Bayou+Lagoon+Water+Park+Melaka|The+Shore+Shopping+Gallery+Melaka|Dutch+Square+Stadthuys+Melaka|Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka&travelmode=driving`;
+      fullRouteGmapsEl.textContent = "Open Full Round-Trip Loop in Google Maps ↗";
+
+      locationStatusEl.innerHTML = `<strong>GPS Locked:</strong> Starting from your current location (${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}) · Est. <strong>~${est1.roadKm} km (${formatDuration(est1.mins)})</strong> to Stop 1 — leave around <strong>${formatClockFromMinutes(departMin)}</strong>!`;
+      btnLocateEl.classList.add("located");
+      btnLocateEl.textContent = "📍 Update My Location";
+
+      document.getElementById("summary-hours").innerHTML = `Wed, 30 Dec 2026<br>Leave ~${formatClockFromMinutes(departMin)} · Home ~${formatClockFromMinutes(homeMin)}`;
+      document.getElementById("summary-driving").textContent = `~${totalKm} km (${formatDuration(totalMins)}) round-trip from your location`;
+
+      const svgLeg1 = document.getElementById("svg-leg1-label");
+      const svgLeg5 = document.getElementById("svg-leg5-label");
+      const svgSub = document.getElementById("svg-start-sub");
+      if (svgLeg1) svgLeg1.textContent = `Leg 1: ~${est1.roadKm} km (${formatDuration(est1.mins)})`;
+      if (svgLeg5) svgLeg5.textContent = `Leg 5 Home: ~${est5.roadKm} km (${formatDuration(est5.mins)})`;
+      if (svgSub) svgSub.textContent = `Leave ~${formatClockFromMinutes(departMin)} · Home ~${formatClockFromMinutes(homeMin)}`;
+    } else {
+      // Omit `origin` so Google Maps natively defaults to the device's live Current Location
+      fullRouteGmapsEl.href = "https://www.google.com/maps/dir/?api=1&destination=Restoran+Ikan+Bakar+Parameswara+Umbai+Melaka&waypoints=Bayou+Lagoon+Water+Park+Melaka|The+Shore+Shopping+Gallery+Melaka|Dutch+Square+Stadthuys+Melaka&travelmode=driving";
+    }
+  }
 
   // --- Interactive Map (Leaflet + Seamless SVG Route Diagram Toggle/Fallback) ---
   const mapEl = document.getElementById("leaflet-map");
@@ -201,6 +318,7 @@
   const focusStripEl = document.getElementById("map-focus-strip");
 
   let leafletMap = null;
+  let routeLayerGroup = null;
   const markersByKey = {};
 
   function setMapMode(mode) {
@@ -216,9 +334,95 @@
     }
   }
 
+  function renderFocusPills() {
+    const pills = [
+      `<button type="button" class="focus-pill active" data-focus="all">Full Route</button>`
+    ];
+    if (userLocation) {
+      pills.push(`<button type="button" class="focus-pill" data-focus="user">My Location</button>`);
+    }
+    MELAKA_STOPS.forEach((s) => {
+      pills.push(`<button type="button" class="focus-pill" data-focus="${s.key}">${s.label}</button>`);
+    });
+    focusStripEl.innerHTML = pills.join("");
+  }
+
+  function redrawMapLayers() {
+    if (!leafletMap || !routeLayerGroup) return;
+    routeLayerGroup.clearLayers();
+    Object.keys(markersByKey).forEach((k) => delete markersByKey[k]);
+
+    const outboundCoords = [];
+    if (userLocation) {
+      outboundCoords.push([userLocation.lat, userLocation.lng]);
+    }
+    MELAKA_STOPS.forEach((s) => outboundCoords.push(s.coords));
+
+    // Outbound driving path
+    L.polyline(outboundCoords, {
+      color: "#b6432d",
+      weight: 4,
+      opacity: 0.9
+    }).addTo(routeLayerGroup);
+
+    // Dashed return line from Umbai back to user's location if GPS is set
+    if (userLocation) {
+      const umbai = MELAKA_STOPS[3].coords;
+      const start = [userLocation.lat, userLocation.lng];
+      const midLat = (umbai[0] + start[0]) / 2 + 0.04;
+      const midLng = (umbai[1] + start[1]) / 2;
+      L.polyline([umbai, [midLat, midLng], start], {
+        color: "#0e5a58",
+        weight: 3,
+        opacity: 0.55,
+        dashArray: "7 7"
+      }).addTo(routeLayerGroup);
+
+      const userIcon = L.divIcon({
+        className: "",
+        html: `<div class="pin-marker start-pin"><span>YOU</span></div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 34],
+        popupAnchor: [0, -30]
+      });
+      const userMarker = L.marker(start, { icon: userIcon }).addTo(routeLayerGroup);
+      userMarker.bindPopup(`
+        <div class="popup-title">Your Current Location</div>
+        <div class="popup-time">Trip Starting &amp; Return Point</div>
+        <div style="font-size:0.8rem;color:#4e5958;">GPS: ${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}</div>
+      `);
+      markersByKey.user = userMarker;
+    }
+
+    // 4 Melaka stops
+    MELAKA_STOPS.forEach((stop) => {
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="pin-marker"><span>${stop.pinText}</span></div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+        popupAnchor: [0, -30]
+      });
+      const marker = L.marker(stop.coords, { icon }).addTo(routeLayerGroup);
+      marker.bindPopup(`
+        <div class="popup-title">${stop.name}</div>
+        <div class="popup-time">${stop.time}</div>
+        <div style="font-size:0.8rem;color:#4e5958;">${stop.desc}</div>
+        <div class="popup-links">
+          <a href="${stop.mapsUrl}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+          <a href="${stop.wazeUrl}" target="_blank" rel="noopener noreferrer">Waze ↗</a>
+        </div>
+      `);
+      markersByKey[stop.key] = marker;
+    });
+
+    leafletMap.fitBounds(L.latLngBounds(outboundCoords), { padding: [38, 38] });
+    renderFocusPills();
+  }
+
   function initMap() {
+    renderFocusPills();
     if (typeof window.L === "undefined") {
-      // CDN unavailable (e.g. offline) — gracefully default to built-in SVG diagram
       btnModeLive.disabled = true;
       btnModeLive.textContent = "Live Map (Offline)";
       setMapMode("diagram");
@@ -242,60 +446,64 @@
     tileLayer.on("tileerror", () => {
       tileErrors += 1;
       if (!tileLoaded && tileErrors >= 4) {
-        // Automatically show clean schematic diagram if tiles are blocked/offline
         setMapMode("diagram");
       }
     });
     tileLayer.addTo(leafletMap);
 
-    // Outbound path: Pasir Panjang -> Bayou -> The Shore -> Dutch Square -> Umbai
-    const outboundCoords = STOPS.map((s) => s.coords);
-    L.polyline(outboundCoords, {
-      color: "#b6432d",
-      weight: 4,
-      opacity: 0.9
-    }).addTo(leafletMap);
-
-    // Return arc: Umbai -> Pasir Panjang
-    L.polyline([STOPS[4].coords, [2.315, 102.14], STOPS[0].coords], {
-      color: "#0e5a58",
-      weight: 3,
-      opacity: 0.55,
-      dashArray: "7 7"
-    }).addTo(leafletMap);
-
-    // Numbered markers
-    STOPS.forEach((stop) => {
-      const icon = L.divIcon({
-        className: "",
-        html: `<div class="pin-marker${stop.isStart ? " start-pin" : ""}"><span>${stop.pinText}</span></div>`,
-        iconSize: [32, 32],
-        iconAnchor: [16, 32],
-        popupAnchor: [0, -30]
-      });
-
-      const marker = L.marker(stop.coords, { icon }).addTo(leafletMap);
-      marker.bindPopup(`
-        <div class="popup-title">${stop.name}</div>
-        <div class="popup-time">${stop.time}</div>
-        <div style="font-size:0.8rem;color:#4e5958;">${stop.desc}</div>
-        <div class="popup-links">
-          <a href="${stop.mapsUrl}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-          <a href="${stop.wazeUrl}" target="_blank" rel="noopener noreferrer">Waze ↗</a>
-        </div>
-      `);
-      markersByKey[stop.key] = marker;
-    });
-
-    const bounds = L.latLngBounds(outboundCoords);
-    leafletMap.fitBounds(bounds, { padding: [36, 36] });
+    routeLayerGroup = L.layerGroup().addTo(leafletMap);
+    redrawMapLayers();
   }
 
-  // Render focus pills
-  focusStripEl.innerHTML = [
-    `<button type="button" class="focus-pill active" data-focus="all">Full Loop</button>`,
-    ...STOPS.map((s) => `<button type="button" class="focus-pill" data-focus="${s.key}">${s.label}</button>`)
-  ].join("");
+  // --- Geolocation Handler ---
+  function requestCurrentLocation(isAuto = false) {
+    if (!navigator.geolocation) {
+      if (!isAuto) showToast("Browser GPS unavailable — Google Maps links still auto-use your phone's GPS!");
+      return;
+    }
+    if (!isAuto) {
+      btnLocateEl.textContent = "Locating...";
+      btnLocateEl.disabled = true;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        userLocation = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude
+        };
+        btnLocateEl.disabled = false;
+        renderLegsAndLocationUI();
+        redrawMapLayers();
+        if (!isAuto) {
+          showToast("Route map updated from your current location!");
+        }
+      },
+      (err) => {
+        btnLocateEl.disabled = false;
+        btnLocateEl.textContent = "📍 Use My Current Location";
+        if (!isAuto) {
+          const msg =
+            err.code === 1
+              ? "Location permission blocked — Google Maps & Waze buttons still route from your live phone GPS!"
+              : "Couldn't get GPS fix right now — tap Google Maps or Waze below for live GPS routing!";
+          showToast(msg);
+        }
+      },
+      { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 }
+    );
+  }
+
+  btnLocateEl.addEventListener("click", () => requestCurrentLocation(false));
+
+  // If permission was already granted previously, auto-plot user's current location seamlessly!
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions
+      .query({ name: "geolocation" })
+      .then((res) => {
+        if (res.state === "granted") requestCurrentLocation(true);
+      })
+      .catch(() => {});
+  }
 
   focusStripEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".focus-pill");
@@ -316,11 +524,20 @@
 
     if (key === "all") {
       leafletMap.closePopup();
-      leafletMap.fitBounds(L.latLngBounds(STOPS.map((s) => s.coords)), { padding: [36, 36] });
+      const coords = [];
+      if (userLocation) coords.push([userLocation.lat, userLocation.lng]);
+      MELAKA_STOPS.forEach((s) => coords.push(s.coords));
+      leafletMap.fitBounds(L.latLngBounds(coords), { padding: [38, 38] });
       return;
     }
 
-    const stop = STOPS.find((s) => s.key === key);
+    if (key === "user" && userLocation && markersByKey.user) {
+      leafletMap.flyTo([userLocation.lat, userLocation.lng], 13, { duration: 0.65 });
+      markersByKey.user.openPopup();
+      return;
+    }
+
+    const stop = MELAKA_STOPS.find((s) => s.key === key);
     if (stop && markersByKey[key]) {
       leafletMap.flyTo(stop.coords, 14, { duration: 0.65 });
       markersByKey[key].openPopup();
@@ -381,7 +598,7 @@
       </tr>
       <tr>
         <td><strong>Petrol &amp; Mall Parking</strong></td>
-        <td>~155 km loop (~RM30) + The Shore / town parking (~RM10)</td>
+        <td>Est. petrol (~RM30) + The Shore / town parking (~RM10)</td>
         <td>~RM ${transport}</td>
       </tr>
       <tr class="budget-total-row">
@@ -470,15 +687,13 @@
   const waMessage = [
     "Melaka Knee-Friendly Day Trip Plan (Wed, 30 Dec 2026) 🌴",
     "",
-    "• 9:30 AM — Leave Pasir Panjang, PD",
     "• 10:30 AM – 1:15 PM — #16 Bayou Lagoon Water Park (Bukit Katil)",
     "• 1:40 PM – 3:00 PM — 100% Halal Lunch + Zohor (1:16 PM, The Shore Surau L3)",
     "• 3:00 PM – 4:55 PM — #9 The Shore Oceanarium (L2) + Asar (4:39 PM)",
     "• 5:05 PM – 6:15 PM — #7 Glowing Beca @ Dutch Square (ZBK OFF Wed — drop Mom right at square!)",
     "• 6:40 PM – 8:30 PM — #29 Ikan Bakar Parameswara Umbai + Sunset & Maghrib (7:15 PM)",
-    "• 8:30 PM — Drive back → Home ~9:50 PM",
     "",
-    `Full interactive map, GPS links, budget & packing list: ${shareUrl}`
+    `Live map (starts from your current location), GPS links, budget & packing list: ${shareUrl}`
   ].join("\n");
 
   document.getElementById("wa-share-btn").href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
@@ -502,6 +717,7 @@
 
   // Init
   loadPackState();
+  renderLegsAndLocationUI();
   renderBudget();
   renderPacking();
   initMap();

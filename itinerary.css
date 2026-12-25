@@ -304,6 +304,56 @@ button, input {
   background: var(--teal-dark);
 }
 
+.location-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  background: var(--teal-soft);
+  border-bottom: 1px solid rgba(14, 90, 88, 0.2);
+}
+
+.location-status {
+  font-size: 0.83rem;
+  color: var(--teal-dark);
+  font-weight: 600;
+  flex: 1 1 240px;
+}
+
+.location-status strong {
+  color: var(--teal-dark);
+}
+
+.btn-locate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--teal);
+  background: #ffffff;
+  color: var(--teal-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn-locate:hover {
+  background: var(--teal);
+  color: #ffffff;
+}
+
+.btn-locate.located {
+  background: var(--teal);
+  color: #ffffff;
+}
+
 .map-focus-strip {
   display: flex;
   gap: 7px;
