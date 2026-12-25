@@ -91,7 +91,41 @@ input {
   font-size: 1.02rem;
   color: var(--ink-secondary);
   max-width: 720px;
-  margin: 0 0 22px;
+  margin: 0 0 18px;
+}
+
+.itinerary-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 13px 16px;
+  margin: 0 0 20px;
+  border-radius: var(--radius-sm);
+  background: var(--teal);
+  color: #ffffff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.itinerary-banner:hover {
+  background: var(--teal-dark);
+  transform: translateY(-1px);
+}
+
+.itinerary-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--teal-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .trip-facts {
